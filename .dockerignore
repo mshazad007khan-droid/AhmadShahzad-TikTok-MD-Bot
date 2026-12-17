@@ -2,3 +2,4 @@ node_modules
 .git
 *.zip
 data/users.json
+data/settings.json

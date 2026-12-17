@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const store = require('./lib/store');
 const commands = require('./lib/commands');
+const registry = require('./lib/registry');
 const live = require('./lib/live');
 const dm = require('./lib/dm');
 const PORT = process.env.PORT || 3000;
@@ -33,8 +34,8 @@ const server = http.createServer(async (req, res) => {
   try {
     if (url.pathname === '/' ) return send(res, 200, fs.readFileSync(path.join(__dirname, 'public/index.html'), 'utf8'), 'text/html');
     if (url.pathname === '/admin') return send(res, 200, fs.readFileSync(path.join(__dirname, 'public/admin.html'), 'utf8'), 'text/html');
-    if (url.pathname === '/api/health') return send(res, 200, { ok: true, bot: process.env.BOT_NAME || 'AhmadShahzad TikTok MD Bot', build: 'tiktok-md-v1', users: store.all().length, live: live.status().active.length });
-    if (url.pathname === '/api/config') return send(res, 200, { owner: OWNER, bot: process.env.BOT_NAME || 'AhmadShahzad TikTok MD Bot' });
+    if (url.pathname === '/api/health') return send(res, 200, { ok: true, bot: process.env.BOT_NAME || 'AhmadShahzad TikTok MD Bot', build: 'tiktok-md-v3', commands: registry.TOTAL, aliases: registry.ALIAS_TOTAL, families: registry.FAMILY_COUNTS, skippedWhatsappOnly: registry.SKIPPED_TOTAL, skippedByReason: registry.SKIPPED_COUNTS, extras: commands.EXTRAS, users: store.all().length, live: live.status().active.length });
+    if (url.pathname === '/api/config') return send(res, 200, { owner: OWNER, bot: process.env.BOT_NAME || 'AhmadShahzad TikTok MD Bot', build: 'tiktok-md-v3', total: registry.TOTAL, aliases: registry.ALIAS_TOTAL, families: registry.FAMILY_COUNTS, familyLabels: commands.FAMILY_LABEL, skippedWhatsappOnly: registry.SKIPPED_TOTAL, skippedByReason: registry.SKIPPED_COUNTS, extras: commands.EXTRAS, tracks: commands.TRACKS, commands: registry.COMMANDS.map((c) => [c.name, c.family, c.desc, c.aliases.join(',')]) });
     if (url.pathname === '/api/connect' && req.method === 'POST') {
       const b = await body(req); const username = store.clean(b.username);
       if (!username) return send(res, 400, { ok: false, message: 'Username likho.' });
@@ -55,7 +56,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname === '/api/admin/users' && req.method === 'GET') {
       if (!isAdmin(req, url)) return send(res, 401, { ok: false, error: 'Admin token galat hai. Railway me ADMIN_TOKEN set karo.' });
-      return send(res, 200, { ok: true, users: store.all(), live: live.status() });
+      return send(res, 200, { ok: true, users: store.all(), live: live.status(), stats: { build: 'tiktok-md-v3', commands: registry.TOTAL, aliases: registry.ALIAS_TOTAL, families: registry.FAMILY_COUNTS, skippedWhatsappOnly: registry.SKIPPED_TOTAL, skippedByReason: registry.SKIPPED_COUNTS, settings: store.allSettings() } });
     }
     if (url.pathname.startsWith('/api/admin/users/') && req.method === 'DELETE') {
       if (!isAdmin(req, url)) return send(res, 401, { ok: false, error: 'Admin token galat hai.' });

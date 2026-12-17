@@ -1,36 +1,81 @@
-# AhmadShahzad TikTok MD Bot v1
+# AhmadShahzad TikTok MD Bot v3
 
 TikTok ka WhatsApp jaisa pair-code system nahi hota. Ye bot username se connect hota hai, password kabhi nahi manga jata.
 
-## Kya hai
-- **Connect site**: user username likhe, owner ko follow karke tick kare, bot connect save ho jaye
-- **Admin panel** `/admin`: users, LIVE status, follow, anticall, bgmusic, RS count, commands, live events
+## v3 me kya hai
+- **798 commands** — AhmadShahzad WhatsApp MD bot ke 954 commands me se jo TikTok par mumkin thay, woh saare (aliases: 1272). Registry `lib/registry.js` me hai, `tools/generate-registry.js` se extraction JSON se banti hai.
+- **Menu**: `.menu` category index + counts, `.cmdlist <category|page>`, `.help <command>`, `.searchcmd <lafz>`
+- **Connect site**: username likho, owner ko follow karke tick karo, bot connect save ho jaye. Site par saari commands category-wise search bhi hoti hain.
+- **Admin panel** `/admin`: users, LIVE status, follow, anticall, bgmusic, RS, commands, families/skipped stats, live events
 - **LIVE bot**: `tiktok-live-connector` se live comments/gifts/follows parhe jate hain, `.` commands ka jawab overlay/log/panel me aata hai
-- **Commands**: `.menu .ping .chat .img .song .video .profile .ufpp .rs .bgmusic .anticall .owner`
-- **BGMusic**: connect site par music button
+- **v2 ke 27 commands preserve**: `.menu .ping .chat .img .song .video .movie .drama .dl .tiktok .yt .fb .ig .vcgirl .vcmen .voicechange .profile .followers .live .gift .welcome .antispam .ufpp .rs .bgmusic .anticall .owner` (in me se `.vcmen .voicechange .followers .gift .welcome .antispam .ufpp .rs .anticall .searchcmd` TikTok-extra hain, 798 count se alag)
+- **Fun/Games**: 8ball, dice, slot, rps, guess, ttt, quiz, riddle, meters, jokes, shayari, emotions, pranks (sab mazak label ke saath)
+- **Text tools asal transforms**: calc, base64/binary/hex/morse, hash, password, QR, fancy name, BMI/EMI/discount, translate, encrypt/decrypt waghera
+- **AI**: `.ai .chat .aicode .explain .research .aiurdu` waghera (free AI API, optional `AI_API_URL`), `.aiimg` generated photo link
+- **Downloaders/Media**: `.song .video .movie .drama` search links, `.dl/.tiktok/.yt/.fb/.ig` public link info, direct file ke liye optional `DL_API_URL` (`{url}` placeholder), category videos (cartoon/couple/romance/sad + tt/fb/ig) fresh search har baar
+- **Logo/Photo effects**: photo ka direct link do to effect preview link milta hai (blur, grayscale, sepia, hd...), video/audio edit ke liye ffmpeg command + instruction — fake "ho gaya" nahi
+- **Islamic**: dua, hadith, ayat, namaz auqaat (Aladhan API), Hijri date, zakat hisab, quiz, zikr counter, guides
+- **Info**: weather, crypto, currency, wiki, define, country, github, npm, pokemon, anime (Jikan), IP info — public APIs, fail ho to search link
+- **Voice/BGMusic**: `.vcgirl .vcmen .voicechange`, TTS link, site par voice/music button, tracks: vip, romantic, sad, naat, cartoon, lofi
+- **Settings/Owner**: VIP/ban list, bot pause/maintenance, notice, language, stats — sab save hota hai (`data/settings.json`)
+
+## Command families (798)
+| Family | Count |
+|---|---:|
+| fun-games | 188 |
+| text-tools | 138 |
+| logo-photo | 120 |
+| islamic | 63 |
+| info | 62 |
+| voice | 56 |
+| settings | 42 |
+| media-search | 33 |
+| downloaders | 32 |
+| category-videos | 23 |
+| ai | 18 |
+| profile-live | 12 |
+| bgmusic | 11 |
+
+## WhatsApp-only commands jo TikTok par nahi aaye (156)
+Ye WhatsApp ki khaas cheezon par chalte thay (group/channel/status/view-once/sticker/pairing) jo TikTok LIVE chat me hoti hi nahi, is liye skip kiye. Note: `.welcome .rs .anticall .ufpp` ke TikTok version v2 se extra commands ke tor par chalte hain (welcome message, reaction burst, anti-spam guard, full DP photo), asal WhatsApp wala kaam nahi.
+
+- **group-admin** (Group admin (WhatsApp group nahi hota TikTok par)) — 62: .acceptall .add .addmember .addmember2 .addmember3 .addmeta .admincheck .admins .adminsall .amiadmin .botadmin .demote .end .ginvite .goodbye .grevoke .groupinfo .groupstats .hidetag .kick .kickall .leave .lock .lockgroup .membercount .metagroup .mute .poll .promote .promoteall .randommember .rejectall .removeadmins .removemeta .requestlist .resetwarn .setdesc .setgdesc .setgname .setgoodbye .setname .setshayari .setwelcome .shayari .silenttag .tagall .testgoodbye .testwelcome .topactive .totag .unlock .unlockgroup .unmute .vipgroupstats .viptagadmins .wallpapergc .warn .warns .welcome .welcomefont .welcomeinfo .welcomepic
+- **wa-chat-admin** (WhatsApp chat admin) — 27: .ahmadkijan .anti-call .antibot .anticall .antidelete .antilink .antilinkreset .autoreact .autoreact-off .autoreact-on .autoread .autorecording .autotyping .block .checknum .count .delete .gcjid .jid .myid .note .online .tagme .unblock .userinfo .vcf .whois
+- **channel** (WhatsApp channel) — 20: .arcadd .channelinfo .channelstatus .chforwardall .chreact .chstatauto .chstatbulk .chstatforward .chstatimg .chstatlist .chstatreact .chstatremind .chstatvid .chvote .chvoteme .followstats .pollstats .reportcarding .reportguide .reportscamchannel
+- **sticker** (WhatsApp sticker) — 15: .attp .audiosticker .chstatsticker .emojimix .imgtosticker .premiumsticker .rs .srcapture .sticker .stickerinfo .stickerpack .stickertoimg .sts .take .was
+- **wa-profile** (WhatsApp profile/DP set) — 8: .autobio .getpp .removepp .setall .setbotname .setpp .setstatus .ufpp
+- **viewonce** (View-once) — 7: .addkeyword .antivv .removekeyword .vv .vv2 .vvkeywords .vvreact
+- **forward-broadcast** (Forward/broadcast) — 7: .broadcast2 .forwardall .gcforward .gcforwardall .say .sendto .taggroups
+- **status** (WhatsApp status) — 6: .autolikestatus .autoviewsview .gcstatus .groupstatus .save .statussave
+- **pairing-session** (Pairing/session) — 4: .killall .pair .pair2 .sessions
 
 ## Sach wali limits (fake nahi)
-- `.ufpp`: TikTok par WhatsApp jaisa full DP set nahi hota. Ye command full DP photo nikaal kar deti hai.
-- `.rs`: WhatsApp sticker-reaction TikTok par nahi. Ye live reaction burst counter/overlay hai.
-- `.anticall`: TikTok call-block API nahi. Ye anti-spam/anti-call DM guard setting hai.
-- Force follow: TikTok public follow list reliably nahi deta, is liye owner follow link + user tick lazmi hai, admin panel me status dikhta hai. Pakka check mumkin nahi.
+- TikTok LIVE chat me bot apna message khud nahi bhej sakta (session ke baghair) — jawab site/overlay/log/panel me aata hai.
+- Media file (photo/video/audio) chat me wapas nahi bheji ja sakti — is liye preview/download/search link milta hai. Direct download file ke liye `DL_API_URL` set karo.
+- `.ufpp`: full DP set nahi hota, full DP photo nikaal kar deta hai. `.rs`: reaction burst counter hai. `.anticall`: anti-spam guard setting hai.
+- Force follow: TikTok public follow list reliably nahi deta, is liye owner follow link + user tick lazmi hai.
 - DM reply: TikTok official DM bot API nahi. `TIKTOK_BOT_SESSION_ID` set ho to DM module session-ready hai, warna jawab site/panel/overlay me aata hai. Bot account alag rakho, asal ID par risk mat lo.
 - LIVE connector unofficial hai, TikTok change kare to ruk sakta hai.
+- Netflix/DRM/paid/private content download nahi hota.
 
-## Railway setup
+## Railway setup (Roman Urdu)
 1. Zip extract karke GitHub repo me saari files root par upload karo (`package.json` root par ho).
 2. Railway me naya project/service banao, repo connect karo.
 3. Variables set karo:
    - `OWNER_TIKTOK_USERNAME` = tumhara TikTok username, @ ke baghair
    - `ADMIN_TOKEN` = mazboot secret, chat me kabhi na bhejo
-   - Optional: `TIKTOK_BOT_SESSION_ID`, `AI_API_URL`
+   - Optional: `TIKTOK_BOT_SESSION_ID`, `AI_API_URL`, `DL_API_URL`
 4. Deploy karo. Site khulegi, `/admin` par token daal kar panel dekho.
-5. Test: site par username connect, phir `.menu`, `.ping`, `.chat salam`, LIVE aa kar comment me `.menu`.
+5. Test: site par username connect, phir `.menu`, `.ping`, `.chat salam`, `.cmdlist fun-games`, LIVE aa kar comment me `.menu`.
+6. Health check: `/api/health` par build `tiktok-md-v3` aur commands `798` dikhna chahiye.
 
 ## Local test
 ```bash
 npm install
-ADMIN_TOKEN=test OWNER_TIKTOK_USERNAME=owner npm start
+npm run check
+ADMIN_TOKEN=apna-secret node index.js
 # http://localhost:3000
 # http://localhost:3000/api/health
 ```
+
+— AhmadShahzad
