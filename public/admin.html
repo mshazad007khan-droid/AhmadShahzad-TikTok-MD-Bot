@@ -1,15 +1,26 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Panel</title>
-<style>body{font-family:system-ui;background:#0b0b14;color:#fff;margin:20px}input,button{padding:11px;border-radius:10px}button{background:#fe2c55;color:#fff;border:0;font-weight:700}table{width:100%;border-collapse:collapse;margin-top:16px}td,th{border-bottom:1px solid #333;padding:9px;text-align:left}pre{white-space:pre-wrap;background:#17172a;padding:12px;border-radius:12px}</style></head>
-<body><h1>👑 AhmadShahzad TikTok MD — Admin Panel</h1>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AhmadShahzad TikTok MD v3 — Admin Panel</title>
+<style>body{font-family:system-ui;background:#0b0b14;color:#fff;margin:20px}input,button{padding:11px;border-radius:10px}button{background:#fe2c55;color:#fff;border:0;font-weight:700}table{width:100%;border-collapse:collapse;margin-top:16px}td,th{border-bottom:1px solid #333;padding:9px;text-align:left}pre{white-space:pre-wrap;background:#17172a;padding:12px;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}.stat{background:#17172a;border-radius:12px;padding:14px}.stat b{font-size:22px;color:#25f4ee}</style></head>
+<body><h1>👑 AhmadShahzad TikTok MD v3 — Admin Panel</h1>
 <input id="tok" type="password" placeholder="ADMIN_TOKEN"> <button onclick="load()">Panel Kholo</button>
-<div id="stats"></div><table><thead><tr><th>Username</th><th>Status</th><th>LIVE</th><th>Follow</th><th>AntiCall</th><th>BGMusic</th><th>RS</th><th>Commands</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="stats"></div>
+<table><thead><tr><th>Username</th><th>Status</th><th>LIVE</th><th>Follow</th><th>AntiCall</th><th>AntiSpam</th><th>Welcome</th><th>Voice</th><th>BGMusic</th><th>Gift</th><th>RS</th><th>Commands</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table>
+<h3>Command Families</h3><pre id="families">-</pre>
 <h3>Live Events</h3><pre id="events">-</pre>
 <script>
 async function load(){const t=document.getElementById('tok').value;localStorage.tok=t;
  const r=await fetch('/api/admin/users',{headers:{'x-admin-token':t}});const j=await r.json();
  if(!r.ok){document.getElementById('stats').textContent=j.error;return;}
- document.getElementById('stats').innerHTML=`<p>Total users: <b>${j.users.length}</b> | LIVE active: <b>${j.live.active.length}</b></p>`;
- document.getElementById('rows').innerHTML=j.users.map(u=>`<tr><td>@${u.username}</td><td>${u.status||''}</td><td>${u.live?'🟢 LIVE':'⚪ off'}</td><td>${u.followConfirmed?'✅':'❌'}</td><td>${u.anticall?'ON':'off'}</td><td>${u.bgmusic?'ON':'off'}</td><td>${u.rsCount||0}</td><td>${u.commands||0}</td><td><button onclick="del('${u.username}')">Remove</button></td></tr>`).join('');
+ const s=j.stats||{};
+ document.getElementById('stats').innerHTML=`<div class="grid">
+ <div class="stat">Build<br><b>${s.build||'tiktok-md-v3'}</b></div>
+ <div class="stat">Commands<br><b>${s.commands||798}</b></div>
+ <div class="stat">Aliases<br><b>${s.aliases||0}</b></div>
+ <div class="stat">Users<br><b>${j.users.length}</b></div>
+ <div class="stat">LIVE active<br><b>${j.live.active.length}</b></div>
+ <div class="stat">WhatsApp-only skipped<br><b>${s.skippedWhatsappOnly||156}</b></div></div>
+ <p>Settings: paused=${!!(s.settings||{}).paused} maintenance=${!!(s.settings||{}).maintenance} VIP=${((s.settings||{}).vipUsers||[]).length} banned=${((s.settings||{}).bannedUsers||[]).length}</p>`;
+ document.getElementById('families').textContent=Object.entries(s.families||{}).map(([f,n])=>f+': '+n).join('\n')+'\n\nSkipped (WhatsApp-only):\n'+Object.entries(s.skippedByReason||{}).map(([f,n])=>f+': '+n).join('\n');
+ document.getElementById('rows').innerHTML=j.users.map(u=>`<tr><td>@${u.username}</td><td>${u.status||''}</td><td>${u.live?'🟢 LIVE':'⚪ off'}</td><td>${u.followConfirmed?'✅':'❌'}</td><td>${u.anticall?'ON':'off'}</td><td>${u.antispam?'ON':'off'}</td><td>${u.welcome?'ON':'off'}</td><td>${u.voice||'off'}</td><td>${u.bgmusic?(u.bgmusicTrack||'vip'):'off'}</td><td>${u.giftCount||0}</td><td>${u.rsCount||0}</td><td>${u.commands||0}</td><td><button onclick="del('${u.username}')">Remove</button></td></tr>`).join('');
  document.getElementById('events').textContent=j.live.events.map(e=>`${e.at} ${e.type} @${e.username} ${e.from||''} ${e.text||''}`).join('\n')||'Koi event nahi';}
 async function del(u){await fetch('/api/admin/users/'+u,{method:'DELETE',headers:{'x-admin-token':localStorage.tok}});load();}
 document.getElementById('tok').value=localStorage.tok||'';
