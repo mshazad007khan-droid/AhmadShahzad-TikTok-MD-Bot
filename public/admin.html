@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Panel</title>
+<style>body{font-family:system-ui;background:#0b0b14;color:#fff;margin:20px}input,button{padding:11px;border-radius:10px}button{background:#fe2c55;color:#fff;border:0;font-weight:700}table{width:100%;border-collapse:collapse;margin-top:16px}td,th{border-bottom:1px solid #333;padding:9px;text-align:left}pre{white-space:pre-wrap;background:#17172a;padding:12px;border-radius:12px}</style></head>
+<body><h1>👑 AhmadShahzad TikTok MD — Admin Panel</h1>
+<input id="tok" type="password" placeholder="ADMIN_TOKEN"> <button onclick="load()">Panel Kholo</button>
+<div id="stats"></div><table><thead><tr><th>Username</th><th>Status</th><th>LIVE</th><th>Follow</th><th>AntiCall</th><th>BGMusic</th><th>RS</th><th>Commands</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table>
+<h3>Live Events</h3><pre id="events">-</pre>
+<script>
+async function load(){const t=document.getElementById('tok').value;localStorage.tok=t;
+ const r=await fetch('/api/admin/users',{headers:{'x-admin-token':t}});const j=await r.json();
+ if(!r.ok){document.getElementById('stats').textContent=j.error;return;}
+ document.getElementById('stats').innerHTML=`<p>Total users: <b>${j.users.length}</b> | LIVE active: <b>${j.live.active.length}</b></p>`;
+ document.getElementById('rows').innerHTML=j.users.map(u=>`<tr><td>@${u.username}</td><td>${u.status||''}</td><td>${u.live?'🟢 LIVE':'⚪ off'}</td><td>${u.followConfirmed?'✅':'❌'}</td><td>${u.anticall?'ON':'off'}</td><td>${u.bgmusic?'ON':'off'}</td><td>${u.rsCount||0}</td><td>${u.commands||0}</td><td><button onclick="del('${u.username}')">Remove</button></td></tr>`).join('');
+ document.getElementById('events').textContent=j.live.events.map(e=>`${e.at} ${e.type} @${e.username} ${e.from||''} ${e.text||''}`).join('\n')||'Koi event nahi';}
+async function del(u){await fetch('/api/admin/users/'+u,{method:'DELETE',headers:{'x-admin-token':localStorage.tok}});load();}
+document.getElementById('tok').value=localStorage.tok||'';
+</script></body></html>

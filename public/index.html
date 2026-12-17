@@ -1,0 +1,28 @@
+<!doctype html><html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AhmadShahzad TikTok MD Bot</title>
+<style>body{font-family:system-ui;background:#0b0b14;color:#fff;margin:0;display:grid;place-items:center;min-height:100vh}.card{background:#17172a;padding:28px;border-radius:20px;max-width:430px;width:92%;box-shadow:0 0 40px #fe2c5555}h1{margin:0 0 6px}.pink{color:#fe2c55}.cyan{color:#25f4ee}input{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#0f0f1d;color:#fff;box-sizing:border-box;margin:8px 0}button{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#25f4ee,#fe2c55);font-weight:800;cursor:pointer;margin-top:10px}.muted{color:#aaa;font-size:14px}a{color:#25f4ee}pre{white-space:pre-wrap;background:#0f0f1d;padding:12px;border-radius:12px;min-height:40px}</style></head>
+<body><div class="card">
+<h1>🎵 AhmadShahzad <span class="pink">TikTok</span> <span class="cyan">MD Bot</span></h1>
+<p class="muted">Username likho, bot connect ho jayega. <b>Password kabhi nahi manga jayega.</b></p>
+<p id="owner"></p>
+<input id="u" placeholder="TikTok username, jaise ahmadshahzad">
+<label class="muted"><input type="checkbox" id="followed" style="width:auto"> Maine owner ko follow kar liya hai</label>
+<button onclick="connect()">Connect Bot</button>
+<button onclick="music()">🎶 BGMusic On/Off</button>
+<input id="cmd" placeholder=".menu ya .chat sawal likho">
+<button onclick="run()">Command Chalao</button>
+<pre id="out">.menu likh kar try karo</pre>
+<p class="muted"><a href="/admin">Admin Panel</a></p>
+</div><script>
+let cfg={};fetch('/api/config').then(r=>r.json()).then(c=>{cfg=c;document.getElementById('owner').innerHTML=c.owner?`Pehle owner ko follow karo: <a target="_blank" href="https://www.tiktok.com/@${c.owner}">@${c.owner}</a>`:'Owner username abhi set nahi';});
+async function connect(){const u=document.getElementById('u').value,f=document.getElementById('followed').checked;
+ const r=await fetch('/api/connect',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:u,followed:f})});
+ const j=await r.json();document.getElementById('out').textContent=j.message||JSON.stringify(j);}
+async function run(){const u=document.getElementById('u').value,t=document.getElementById('cmd').value;
+ const r=await fetch('/api/command',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:u,text:t})});
+ const j=await r.json();document.getElementById('out').textContent=j.reply||j.error;}
+let ctx,osc,gain,on=false;
+function music(){if(!ctx){ctx=new AudioContext();gain=ctx.createGain();gain.gain.value=.05;gain.connect(ctx.destination);
+ let notes=[196,233,262,294];let i=0;setInterval(()=>{if(!on)return;let o=ctx.createOscillator();o.frequency.value=notes[i++%4];o.type='triangle';o.connect(gain);o.start();o.stop(ctx.currentTime+.35);},380);}
+ on=!on;ctx.resume();document.getElementById('out').textContent=on?'🎶 BGMusic ON':'🔇 BGMusic OFF';}
+</script></body></html>
