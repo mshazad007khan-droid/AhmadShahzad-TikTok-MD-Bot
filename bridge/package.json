@@ -1,0 +1,1 @@
+{"author":"AhmadShahzad","dependencies":{"playwright":"1.49.1"},"description":"AhmadShahzad TikTok MD Bot DM Bridge - bot account QR login, inbox poll, DM send/follow/like","engines":{"node":">=20 <25"},"main":"index.js","name":"ahmadshahzad-tiktok-dm-bridge","scripts":{"check":"node --check index.js","start":"node index.js"},"type":"commonjs","version":"1.0.0"}
