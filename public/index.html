@@ -1,43 +1,37 @@
 <!doctype html><html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AhmadShahzad TikTok MD Bot v3</title>
-<style>body{font-family:system-ui;background:#0b0b14;color:#fff;margin:0;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box}.card{background:#17172a;padding:28px;border-radius:20px;max-width:560px;width:100%;box-shadow:0 0 40px #fe2c5555;box-sizing:border-box}h1{margin:0 0 6px}.pink{color:#fe2c55}.cyan{color:#25f4ee}input{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#0f0f1d;color:#fff;box-sizing:border-box;margin:8px 0}button{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#25f4ee,#fe2c55);font-weight:800;cursor:pointer;margin-top:10px}.muted{color:#aaa;font-size:14px}a{color:#25f4ee}pre{white-space:pre-wrap;background:#0f0f1d;padding:12px;border-radius:12px;min-height:40px;max-height:320px;overflow:auto}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{width:auto;padding:7px 11px;margin:0;font-size:13px;background:#0f0f1d;color:#fff;border:1px solid #333}.chip.on{background:linear-gradient(90deg,#25f4ee,#fe2c55);color:#000}#cmds{max-height:260px;overflow:auto;background:#0f0f1d;border-radius:12px;padding:8px}.cmd{padding:7px 9px;border-radius:8px;cursor:pointer;font-size:14px}.cmd:hover{background:#1e1e38}.cmd b{color:#25f4ee}</style></head>
+<title>AhmadShahzad TikTok MD Bot — Pair</title><style>:root{--pink:#fe2c55;--cyan:#25f4ee}*{box-sizing:border-box}body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(900px 500px at 15% -10%,#fe2c5540,transparent),radial-gradient(900px 500px at 90% 110%,#25f4ee33,transparent),#07070f;color:#fff;margin:0;min-height:100vh}
+.card{background:linear-gradient(160deg,#17172add,#101020ee);border:1px solid #ffffff1f;border-radius:24px;box-shadow:0 24px 70px #000c,0 0 0 1px #fe2c5522;padding:30px}
+h1{margin:0;font-size:30px;line-height:1.15}.pink{color:var(--pink);text-shadow:2px 2px 0 #25f4ee66}.cyan{color:var(--cyan)}
+.muted{color:#b8b8cc;font-size:14px;line-height:1.55}a{color:var(--cyan)}
+input{width:100%;padding:15px;border-radius:14px;border:1px solid #ffffff2a;background:#0b0b18;color:#fff;font-size:16px;margin:8px 0;outline:none}input:focus{border-color:var(--cyan)}
+button{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--cyan),var(--pink));color:#000;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px}button:active{transform:scale(.99)}
+.btn2{background:#1b1b30;color:#fff;border:1px solid #ffffff2a}
+.step{display:flex;gap:12px;align-items:flex-start;background:#ffffff0a;border:1px solid #ffffff14;border-radius:14px;padding:12px 14px;margin:10px 0}.num{background:linear-gradient(135deg,var(--cyan),var(--pink));color:#000;font-weight:900;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex:0 0 28px}
+#out{white-space:pre-wrap;background:#0b0b18;border:1px solid #ffffff1c;padding:14px;border-radius:14px;min-height:52px;line-height:1.55}
+.badge{display:inline-block;background:#fe2c5522;border:1px solid #fe2c5566;color:#ffb3c2;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.06em}
+body{display:grid;place-items:center;padding:18px}.card{max-width:560px;width:100%}.logo{font-size:52px;text-align:center}.center{text-align:center}</style></head>
 <body><div class="card">
-<h1>🎵 AhmadShahzad <span class="pink">TikTok</span> <span class="cyan">MD Bot</span> v3</h1>
-<p class="muted"><b id="total">798</b> commands — username likho, bot connect ho jayega. <b>Password kabhi nahi manga jayega.</b></p>
-<p id="owner"></p>
-<input id="u" placeholder="TikTok username, jaise ahmadshahzad">
+<div class="logo">🎵</div>
+<div class="center"><span class="badge">AHMADSHAHZAD MD BOT · v4</span></div>
+<h1 class="center">AhmadShahzad <span class="pink">TikTok</span> <span class="cyan">MD Bot</span></h1>
+<p class="muted center"><b id="total">798</b> commands — website se sirf <b>pair</b> hoga, commands TikTok ke <b>inbox</b> me chalengi. <b>Password kabhi nahi manga jayega.</b></p>
+<div class="step"><div class="num">1</div><div id="owner">Owner ko follow karo</div></div>
+<div class="step"><div class="num">2</div><div>Apna TikTok username likho aur <b>Pair</b> dabao</div></div>
+<div class="step"><div class="num">3</div><div id="botstep">TikTok inbox me bot account ko <b>.menu</b> likh kar bhejo — saari commands wahi chalengi, kisi ke inbox me bhi bot ko DM karke use kar sakte ho</div></div>
+<input id="u" placeholder="Apna TikTok username, jaise ahmadshahzad" autocomplete="off">
 <label class="muted"><input type="checkbox" id="followed" style="width:auto"> Maine owner ko follow kar liya hai</label>
-<button onclick="connect()">Connect Bot</button>
-<button onclick="music()">🎶 BGMusic On/Off</button>
-<button onclick="voice()">🎙️ Voice Change Suno</button>
-<input id="cmd" placeholder=".menu ya .chat sawal likho">
-<button onclick="run()">Command Chalao</button>
-<pre id="out">.menu likh kar try karo</pre>
-<h3>🔎 Commands dhoondo</h3>
-<input id="search" placeholder="Command search karo, jaise song / dua / calc" oninput="renderCmds()">
-<div class="chips" id="chips"></div>
-<div id="cmds">Commands load ho rahe hain...</div>
-<p class="muted"><a href="/admin">Admin Panel</a> · AhmadShahzad TikTok MD Bot v3</p>
+<button onclick="pair()">🔗 Pair Karo</button>
+<p id="out">Username likho, pair ho jayega 👆</p>
+<p class="muted center">AhmadShahzad TikTok MD Bot v4 · <a href="/admin">Admin Panel</a></p>
 </div><script>
-let cfg={commands:[],families:{},familyLabels:{}},activeFam='';
+let cfg={};
 fetch('/api/config').then(r=>r.json()).then(c=>{cfg=c;document.getElementById('total').textContent=c.total||798;
 document.getElementById('owner').innerHTML=c.owner?`Pehle owner ko follow karo: <a target="_blank" href="https://www.tiktok.com/@${c.owner}">@${c.owner}</a>`:'Owner username abhi set nahi';
-const chips=document.getElementById('chips');
-chips.innerHTML='<button class="chip on" data-fam="">Sab ('+(c.total||798)+')</button>'+Object.entries(c.families||{}).map(([f,n])=>`<button class="chip" data-fam="${f}">${(c.familyLabels||{})[f]||f}: ${n}</button>`).join('');
-chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{activeFam=b.dataset.fam;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));renderCmds();});
-renderCmds();});
-function renderCmds(){const q=document.getElementById('search').value.toLowerCase();
-const hits=(cfg.commands||[]).filter(([name,fam,desc,aliases])=>(!activeFam||fam===activeFam)&&(!q||name.includes(q)||desc.toLowerCase().includes(q)||aliases.includes(q))).slice(0,120);
-document.getElementById('cmds').innerHTML=hits.length?hits.map(([name,fam,desc])=>`<div class="cmd" onclick="document.getElementById('cmd').value='.${name} ';document.getElementById('cmd').focus()"><b>.${name}</b> — ${desc}</div>`).join(''):'Koi command nahi mili.';}
-async function connect(){const u=document.getElementById('u').value,f=document.getElementById('followed').checked;
- const r=await fetch('/api/connect',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:u,followed:f})});
- const j=await r.json();document.getElementById('out').textContent=j.message||JSON.stringify(j);}
-async function run(){const u=document.getElementById('u').value,t=document.getElementById('cmd').value;
- const r=await fetch('/api/command',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:u,text:t})});
- const j=await r.json();document.getElementById('out').textContent=j.reply||j.error;}
-function voice(){const t=document.getElementById('cmd').value.replace(/^\.(vcgirl|vcmen|voicechange)\s*/i,'')||'Assalam o alaikum, AhmadShahzad TikTok MD Bot hazir hai';const u=new SpeechSynthesisUtterance(t);u.pitch=document.getElementById('cmd').value.includes('vcmen')?0.7:1.5;u.rate=1;speechSynthesis.speak(u);}
-let ctx,osc,gain,on=false;
-function music(){if(!ctx){ctx=new AudioContext();gain=ctx.createGain();gain.gain.value=.05;gain.connect(ctx.destination);
- let notes=[196,233,262,294];let i=0;setInterval(()=>{if(!on)return;let o=ctx.createOscillator();o.frequency.value=notes[i++%4];o.type='triangle';o.connect(gain);o.start();o.stop(ctx.currentTime+.35);},380);}
- on=!on;ctx.resume();document.getElementById('out').textContent=on?'🎶 BGMusic ON':'🔇 BGMusic OFF';}
+if(c.botUsername)document.getElementById('botstep').innerHTML=`TikTok inbox me bot account <a target="_blank" href="https://www.tiktok.com/@${c.botUsername}">@${c.botUsername}</a> ko <b>.menu</b> likh kar bhejo — saari commands wahi chalengi`;});
+async function pair(){const u=document.getElementById('u').value.trim(),f=document.getElementById('followed').checked;
+const out=document.getElementById('out');out.textContent='Pair ho raha hai...';
+try{const r=await fetch('/api/pair',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:u,followed:f})});
+const j=await r.json();out.textContent=j.message||j.error||'Kuch galat ho gaya';
+if(j.ok&&j.botLink)out.innerHTML=j.message+'<br><br><a target="_blank" href="'+j.botLink+'">👉 Bot account kholo aur inbox me .menu bhejo</a>';}
+catch(e){out.textContent='Server se rabta nahi hua, dobara try karo.';}}
 </script></body></html>

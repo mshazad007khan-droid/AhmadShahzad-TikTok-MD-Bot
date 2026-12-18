@@ -1,27 +1,59 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AhmadShahzad TikTok MD v3 — Admin Panel</title>
-<style>body{font-family:system-ui;background:#0b0b14;color:#fff;margin:20px}input,button{padding:11px;border-radius:10px}button{background:#fe2c55;color:#fff;border:0;font-weight:700}table{width:100%;border-collapse:collapse;margin-top:16px}td,th{border-bottom:1px solid #333;padding:9px;text-align:left}pre{white-space:pre-wrap;background:#17172a;padding:12px;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}.stat{background:#17172a;border-radius:12px;padding:14px}.stat b{font-size:22px;color:#25f4ee}</style></head>
-<body><h1>👑 AhmadShahzad TikTok MD v3 — Admin Panel</h1>
-<input id="tok" type="password" placeholder="ADMIN_TOKEN"> <button onclick="load()">Panel Kholo</button>
+<!doctype html><html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AhmadShahzad TikTok MD v4 — Admin Panel</title><style>:root{--pink:#fe2c55;--cyan:#25f4ee}*{box-sizing:border-box}body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(900px 500px at 15% -10%,#fe2c5540,transparent),radial-gradient(900px 500px at 90% 110%,#25f4ee33,transparent),#07070f;color:#fff;margin:0;min-height:100vh}
+.card{background:linear-gradient(160deg,#17172add,#101020ee);border:1px solid #ffffff1f;border-radius:24px;box-shadow:0 24px 70px #000c,0 0 0 1px #fe2c5522;padding:30px}
+h1{margin:0;font-size:30px;line-height:1.15}.pink{color:var(--pink);text-shadow:2px 2px 0 #25f4ee66}.cyan{color:var(--cyan)}
+.muted{color:#b8b8cc;font-size:14px;line-height:1.55}a{color:var(--cyan)}
+input{width:100%;padding:15px;border-radius:14px;border:1px solid #ffffff2a;background:#0b0b18;color:#fff;font-size:16px;margin:8px 0;outline:none}input:focus{border-color:var(--cyan)}
+button{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--cyan),var(--pink));color:#000;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px}button:active{transform:scale(.99)}
+.btn2{background:#1b1b30;color:#fff;border:1px solid #ffffff2a}
+.step{display:flex;gap:12px;align-items:flex-start;background:#ffffff0a;border:1px solid #ffffff14;border-radius:14px;padding:12px 14px;margin:10px 0}.num{background:linear-gradient(135deg,var(--cyan),var(--pink));color:#000;font-weight:900;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex:0 0 28px}
+#out{white-space:pre-wrap;background:#0b0b18;border:1px solid #ffffff1c;padding:14px;border-radius:14px;min-height:52px;line-height:1.55}
+.badge{display:inline-block;background:#fe2c5522;border:1px solid #fe2c5566;color:#ffb3c2;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.06em}
+body{padding:22px}.wrap{max-width:1100px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.stat{background:#ffffff0a;border:1px solid #ffffff18;border-radius:16px;padding:16px}.stat b{font-size:24px;color:var(--cyan)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}td,th{border-bottom:1px solid #ffffff1a;padding:9px;text-align:left}
+pre{white-space:pre-wrap;background:#0b0b18;border:1px solid #ffffff1c;padding:14px;border-radius:14px;max-height:300px;overflow:auto}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.row button{width:auto;padding:13px 20px;margin:0}
+h2{margin:26px 0 8px}.ok{color:#5eeaa0}.bad{color:#ff8fa5}</style></head>
+<body><div class="wrap">
+<span class="badge">AHMADSHAHZAD MD BOT · v4</span>
+<h1>👑 Admin Panel</h1>
+<p class="muted">Paired users, DM engine, follow/video campaign — sab yahan se.</p>
+<div class="row"><input id="tok" type="password" placeholder="ADMIN_TOKEN likho"><button onclick="load()">Panel Kholo</button></div>
 <div id="stats"></div>
-<table><thead><tr><th>Username</th><th>Status</th><th>LIVE</th><th>Follow</th><th>AntiCall</th><th>AntiSpam</th><th>Welcome</th><th>Voice</th><th>BGMusic</th><th>Gift</th><th>RS</th><th>Commands</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table>
-<h3>Command Families</h3><pre id="families">-</pre>
-<h3>Live Events</h3><pre id="events">-</pre>
-<script>
-async function load(){const t=document.getElementById('tok').value;localStorage.tok=t;
- const r=await fetch('/api/admin/users',{headers:{'x-admin-token':t}});const j=await r.json();
- if(!r.ok){document.getElementById('stats').textContent=j.error;return;}
- const s=j.stats||{};
- document.getElementById('stats').innerHTML=`<div class="grid">
- <div class="stat">Build<br><b>${s.build||'tiktok-md-v3'}</b></div>
- <div class="stat">Commands<br><b>${s.commands||798}</b></div>
- <div class="stat">Aliases<br><b>${s.aliases||0}</b></div>
- <div class="stat">Users<br><b>${j.users.length}</b></div>
- <div class="stat">LIVE active<br><b>${j.live.active.length}</b></div>
- <div class="stat">WhatsApp-only skipped<br><b>${s.skippedWhatsappOnly||156}</b></div></div>
- <p>Settings: paused=${!!(s.settings||{}).paused} maintenance=${!!(s.settings||{}).maintenance} VIP=${((s.settings||{}).vipUsers||[]).length} banned=${((s.settings||{}).bannedUsers||[]).length}</p>`;
- document.getElementById('families').textContent=Object.entries(s.families||{}).map(([f,n])=>f+': '+n).join('\n')+'\n\nSkipped (WhatsApp-only):\n'+Object.entries(s.skippedByReason||{}).map(([f,n])=>f+': '+n).join('\n');
- document.getElementById('rows').innerHTML=j.users.map(u=>`<tr><td>@${u.username}</td><td>${u.status||''}</td><td>${u.live?'🟢 LIVE':'⚪ off'}</td><td>${u.followConfirmed?'✅':'❌'}</td><td>${u.anticall?'ON':'off'}</td><td>${u.antispam?'ON':'off'}</td><td>${u.welcome?'ON':'off'}</td><td>${u.voice||'off'}</td><td>${u.bgmusic?(u.bgmusicTrack||'vip'):'off'}</td><td>${u.giftCount||0}</td><td>${u.rsCount||0}</td><td>${u.commands||0}</td><td><button onclick="del('${u.username}')">Remove</button></td></tr>`).join('');
- document.getElementById('events').textContent=j.live.events.map(e=>`${e.at} ${e.type} @${e.username} ${e.from||''} ${e.text||''}`).join('\n')||'Koi event nahi';}
-async function del(u){await fetch('/api/admin/users/'+u,{method:'DELETE',headers:{'x-admin-token':localStorage.tok}});load();}
+<h2>📩 DM Engine (inbox commands)</h2><div class="card" id="dm">Panel kholo to status aayega</div>
+<h2>➕ Follow Campaign — ID lagao, sab paired users ko DM jayega</h2>
+<div class="card"><div class="row"><input id="followId" placeholder="Jis ID ko follow karwana hai, jaise ahmadshahzad"><button onclick="campaign('follow')">Sab ko DM Bhejo</button></div>
+<p class="muted">Sach: paired users ke account se automatic follow nahi hota (unka login hamare paas nahi). Har paired user ko bot account se DM jayega link ke saath, clicks gin liye jayenge. Bot account khud bhi follow karega agar DM bridge laga ho.</p></div>
+<h2>🎬 Video Campaign — video post karo, sab ko view/like ka DM jayega</h2>
+<div class="card"><input id="videoUrl" placeholder="TikTok video link, jaise https://www.tiktok.com/@user/video/123">
+<input id="videoTitle" placeholder="Video ka naam (optional)">
+<button onclick="campaign('video')">Sab ko DM Bhejo</button>
+<p class="muted">Har paired user ko video ka link DM hoga, clicks yahan ginay jayenge. Bot account khud like karega agar DM bridge laga ho.</p></div>
+<p id="out"></p>
+<h2>👥 Paired Users</h2>
+<table><thead><tr><th>Username</th><th>Status</th><th>LIVE</th><th>Follow tick</th><th>Commands</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table>
+<h2>📊 Campaigns</h2><pre id="campaigns">-</pre>
+<h2>🔑 Variables (set hain ya nahi)</h2><pre id="vars">-</pre>
+<h2>🔴 LIVE Events</h2><pre id="events">-</pre>
+</div><script>
+const tok=()=>document.getElementById('tok').value;
+async function load(){localStorage.tok=tok();
+const r=await fetch('/api/admin/overview',{headers:{'x-admin-token':tok()}});const j=await r.json();
+if(!r.ok){document.getElementById('stats').innerHTML='<p class="bad">'+j.error+'</p>';return;}
+document.getElementById('stats').innerHTML=`<div class="grid">
+<div class="stat">Build<br><b>${j.build}</b></div><div class="stat">Commands<br><b>${j.stats.commands}</b></div>
+<div class="stat">Paired Users<br><b>${j.users.length}</b></div><div class="stat">LIVE active<br><b>${j.live.active.length}</b></div>
+<div class="stat">Owner<br><b>@${j.owner||'set nahi'}</b></div><div class="stat">Bot Account<br><b>@${j.botUsername||'set nahi'}</b></div></div>`;
+const d=j.dm;document.getElementById('dm').innerHTML=`<p>Mode: <b>${d.mode}</b> · Bridge: ${d.bridgeConfigured?'<span class="ok">laga hai ✅</span>':'<span class="bad">nahi laga ❌</span>'} · Commands handle hue: <b>${d.handled}</b></p><p class="muted">${d.note}</p>${d.lastError?'<p class="bad">Aakhri error: '+d.lastError+'</p>':''}`;
+document.getElementById('rows').innerHTML=j.users.map(u=>`<tr><td>@${u.username}</td><td>${u.status||''}</td><td>${u.live?'🟢 LIVE':'⚪ off'}</td><td>${u.followConfirmed?'✅':'❌'}</td><td>${u.commands||0}</td><td><button style="width:auto;padding:8px 14px;margin:0" onclick="del('${u.username}')">Remove</button></td></tr>`).join('')||'<tr><td colspan="6">Abhi koi paired user nahi</td></tr>';
+document.getElementById('campaigns').textContent=j.campaigns.map(c=>`${c.createdAt} ${c.kind} ${c.target?'@'+c.target:c.url} | DM sent ${c.sent} queued ${c.queued} failed ${c.failed} | clicks ${c.clicks} (${c.clickers.join(', ')}) | bot: ${c.botAction&&c.botAction.ok?'✅':'❌ '+(c.botAction?c.botAction.error:'')}`).join('\n')||'Abhi koi campaign nahi';
+document.getElementById('vars').textContent=Object.entries(j.variables).map(([k,v])=>k+': '+(v?'✅ set hai':'❌ set nahi')).join('\n');
+document.getElementById('events').textContent=j.live.events.map(e=>`${e.at} ${e.type} @${e.username} ${e.from||''} ${e.text||''}`).join('\n')||'Koi event nahi';}
+async function campaign(kind){const out=document.getElementById('out');out.textContent='Campaign bhej raha hoon...';
+const payload=kind==='follow'?{kind,target:document.getElementById('followId').value}:{kind,url:document.getElementById('videoUrl').value,title:document.getElementById('videoTitle').value};
+const r=await fetch('/api/admin/campaign',{method:'POST',headers:{'content-type':'application/json','x-admin-token':tok()},body:JSON.stringify(payload)});
+const j=await r.json();out.textContent=r.ok?`✅ Campaign ho gaya: DM sent ${j.campaign.sent}, queued ${j.campaign.queued}, kul users ${j.campaign.totalUsers}. ${j.note}`:'❌ '+(j.error||'galat ho gaya');load();}
+async function del(u){await fetch('/api/admin/users/'+u,{method:'DELETE',headers:{'x-admin-token':tok()}});load();}
 document.getElementById('tok').value=localStorage.tok||'';
 </script></body></html>
