@@ -1,4 +1,41 @@
-# AhmadShahzad TikTok MD Bot v3
+# AhmadShahzad TikTok MD Bot v4
+
+**Website se sirf PAIR hota hai. Commands website par nahi chalte — TikTok inbox me bot account ko DM karne se chalte hain.**
+
+## v4 me kya badla
+- **Pair website** (`/`): pyara pair page. Username likho, owner ko follow karke tick karo, pair ho gaya. Command console website se hata diya.
+- **Inbox commands**: pair ke baad TikTok kholo, bot account (`TIKTOK_BOT_USERNAME`) ko inbox me `.menu` bhejo — 798 commands wahi chalengi. Koi bhi banda bot account ko DM karke commands use kar sakta hai; paired user pehchana jata hai.
+- **Admin panel** (`/admin`): paired users, DM engine status, variables set hain ya nahi, LIVE events.
+- **Follow campaign**: admin me ID lagao → sab paired users ko bot account se DM jata hai (follow link ke saath), clicks gin liye jate hain.
+- **Video campaign**: admin me video link lagao → sab paired users ko view/like ka DM jata hai, clicks gin liye jate hain.
+- Health: `/api/health` → build `tiktok-md-v4`, commands 798.
+
+## Sach wali limits (fake nahi)
+- TikTok ka WhatsApp jaisa pair system aur official DM bot API **nahi hai**. Inbox commands ke liye ek alag **bot account** chahiye jiska session ek unofficial **DM bridge** service par login ho (`TIKTOK_DM_BRIDGE_URL`). Bridge na lage to pair/admin/LIVE chalega, inbox me jawab nahi jayega — panel me status saaf dikhega.
+- **Paired users ke account se automatic follow/like/view nahi ho sakta** — unka login/session hamare paas hota hi nahi aur password kabhi manga bhi nahi jata. Campaign unhe DM bhejta hai; follow/like woh khud karte hain, clicks gin liye jate hain. Bot account khud follow/like kare to woh sirf bot account se hota hai (bridge laga ho to).
+- Commands user ke **apne inbox se apne naam se** nahi chalte (WhatsApp MD jaisa nahi) — bot account ko DM karna padta hai, jawab usi chat me aata hai.
+- Bot account alag rakho, asal ID par session/ban risk mat lo. Session cookie password jaisi hai — chat/repo me kabhi na bhejo.
+
+## Railway Variables (sab)
+| Variable | Lazmi? | Value kahan se |
+|---|---|---|
+| `OWNER_TIKTOK_USERNAME` | ✅ Lazmi | Tumhara TikTok username, @ ke baghair |
+| `TIKTOK_BOT_USERNAME` | ✅ Lazmi | Bot account ka username, @ ke baghair (alag ID banao) |
+| `ADMIN_TOKEN` | ✅ Lazmi | Khud lamba secret banao, sirf Railway me |
+| `TIKTOK_DM_BRIDGE_URL` | Inbox ke liye lazmi | DM bridge service ka URL (bot account session wali) |
+| `TIKTOK_DM_BRIDGE_TOKEN` | Bridge ho to | Bridge par set kiya secret |
+| `DM_WEBHOOK_SECRET` | Optional | Bridge incoming DM bheje to uska secret |
+| `DM_POLL_SECONDS` | Optional | Default 10 |
+| `BASE_URL` | Optional | Apna domain; khali ho to Railway domain |
+| `AI_API_URL` / `DL_API_URL` | Optional | `{q}` / `{url}` placeholder wali API |
+| `BOT_NAME` | Optional | Bot ka naam |
+| `PORT` | Nahi | Railway khud deta hai |
+
+Deploy: Railway → New Project → Deploy from GitHub repo `AhmadShahzad-TikTok-MD-Bot` → Variables lagao → Settings → Networking → Generate Domain → `<domain>/api/health` par build `tiktok-md-v4` check karo → pair site par username pair karo → bot account ko inbox me `.menu` bhejo.
+
+---
+
+## Purani tafseel (v3 commands/families)
 
 TikTok ka WhatsApp jaisa pair-code system nahi hota. Ye bot username se connect hota hai, password kabhi nahi manga jata.
 

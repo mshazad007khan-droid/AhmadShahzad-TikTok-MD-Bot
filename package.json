@@ -2,18 +2,18 @@
   "dependencies": {
     "tiktok-live-connector": "^2.0.0"
   },
-  "description": "AhmadShahzad TikTok MD Bot v3 - 798 commands, connect site, admin panel, LIVE/DM commands, AI, downloaders, voice, bgmusic",
+  "description": "AhmadShahzad TikTok MD Bot v4 - pair website, TikTok inbox DM commands (798), admin follow/video campaigns, LIVE",
   "engines": {
     "node": ">=20 <25"
   },
   "main": "index.js",
   "name": "ahmadshahzad-tiktok-md-bot",
   "scripts": {
-    "check": "node --check index.js && node --check lib/store.js && node --check lib/registry.js && node --check lib/handlers.js && node --check lib/commands.js && node --check lib/live.js && node --check lib/dm.js && node --check tools/generate-registry.js",
+    "check": "node --check index.js && node --check lib/store.js && node --check lib/registry.js && node --check lib/handlers.js && node --check lib/commands.js && node --check lib/live.js && node --check lib/dm.js && node --check lib/campaign.js && node --check tools/generate-registry.js",
     "start": "node index.js",
     "registry": "node tools/generate-registry.js"
   },
   "type": "commonjs",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "author": "AhmadShahzad"
 }
