@@ -31,7 +31,10 @@
 | `BOT_NAME` | Optional | Bot ka naam |
 | `PORT` | Nahi | Railway khud deta hai |
 
-Deploy: Railway → New Project → Deploy from GitHub repo `AhmadShahzad-TikTok-MD-Bot` → Variables lagao → Settings → Networking → Generate Domain → `<domain>/api/health` par build `tiktok-md-v4` check karo → pair site par username pair karo → bot account ko inbox me `.menu` bhejo.
+Deploy (2 services, ek hi repo):
+1. **Main bot**: Railway → New Project → Deploy from GitHub repo `AhmadShahzad-TikTok-MD-Bot` → Variables lagao → Generate Domain → `<domain>/api/health` par build `tiktok-md-v4` check karo.
+2. **DM bridge**: usi project me + New → wahi repo dobara → Settings → Root Directory `bridge` → Variables `BRIDGE_TOKEN` + `TIKTOK_BOT_USERNAME` + `SESSION_DIR=/data` → Volume `/data` → Generate Domain → domain main bot me `TIKTOK_DM_BRIDGE_URL` aur token `TIKTOK_DM_BRIDGE_TOKEN` me lagao → bridge domain par `/login` khol kar bot ID se QR scan karo. Tafseel: `bridge/README.md`.
+3. Pair site par username pair karo → bot account ko inbox me `.menu` bhejo.
 
 ---
 
